@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Book Notes</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+
+<body>
+    <header>
+        <h1>Grace's Reading Journey</h1>
+        <p>A collection of books read and lessons learned.</p>
+    </header>
+
+    <form action="/" method="GET">
+        <select name="sort" onchange="this.form.submit()">
+            <option value="date_read">Newest First</option>
+            <option value="rating">Highest Rated</option>
+            <option value="title">Alphabetical</option>
+        </select>
+    </form>
+
+    <div class="form-container">
+        <h2>Add a New Book Note</h2>
+        <form action="/add" method="POST">
+            <input type="text" name="title" placeholder="Book Title" required>
+            <input type="text" name="isbn" placeholder="ISBN (10 or 13 digits)" required>
+            <input type="number" name="rating" placeholder="Rating (1-10)" min="1" max="10">
+            <textarea name="notes" placeholder="What did you learn from this book?"></textarea>
+            <button type="submit">Add Book</button>
+        </form>
+    </div>
+
+
+    <main class="container">
+        <% books.forEach(book=> { %>
+            <div class="book-card">
+                <img src="https://covers.openlibrary.org/b/isbn/<%= book.isbn %>-M.jpg" alt="Book Cover">
+
+                <div class="book-info">
+                    <h2>
+                        <%= book.title %>
+                    </h2>
+                    <p class="rating">Rating: <%= book.rating %>/10</p>
+                    <p class="date">Read on: <%= new Date(book.date_read).toLocaleDateString() %>
+                    </p>
+                    <p class="notes">"<%= book.notes %>"</p>
+
+                    <button onclick="document.getElementById('edit<%= book.id %>').style.display='block'">Edit
+                        Notes</button>
+
+                    <div id="edit<%= book.id %>" style="display:none;">
+                        <form action="/edit" method="POST">
+                            <input type="hidden" name="updatedId" value="<%= book.id %>">
+                            <textarea name="updatedNotes"><%= book.notes %></textarea>
+                            <button type="submit">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <form action="/delete" method="POST">
+                        <input type="hidden" name="deleteId" value="<%= book.id %>">
+                        <button type="submit" class="delete-btn">Delete Note</button>
+                    </form>
+                </div>
+            </div> 
+        <% }); %>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,173 @@
+/* body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 20px;
+} */
+
+body {
+    background-color: #232222; /* Dark background like the screenshot */
+    color: #cccccc;           /* Light gray text */
+    font-family: "Georgia", serif; /* Classic serif font */
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+h1, h2 {
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* The Book Card (Removing the white box to match his flat look) */
+.book-card {
+    display: flex;
+    margin-top: 40px;
+    border-top: 1px solid #333; /* The subtle line separator */
+    padding-top: 20px;
+}
+
+.book-card img {
+    width: 150px;
+    margin-right: 30px;
+    filter: sepia(20%); /* Gives it that vintage look */
+}
+
+/* Underlined links for Sort and Edit */
+a, button {
+    background: none;
+    border: none;
+    color: #4a90e2; /* Blue links like Sivers' site */
+    text-decoration: underline;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Sorting Bar */
+.sort-bar {
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.book-card {
+    display: flex;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.book-card img {
+    width: 120px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 20px;
+}
+
+.book-info h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+.rating {
+    font-weight: bold;
+    color: #e67e22;
+}
+
+/* 1. Improved Form Styling */
+.form-container {
+    background: #444141;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column; /* Stacks inputs vertically */
+    gap: 10px;
+}
+
+input, textarea, select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+/* 2. Professional Buttons */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button[type="submit"] {
+    background-color: #2ecc71; /* Green for Adding */
+    color: white;
+}
+
+.delete-btn {
+    background-color: #e74c3c; /* Red for Deleting */
+    color: white;
+    margin-top: 10px;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+/* 3. Card Refinement */
+.book-card {
+    transition: transform 0.2s;
+}
+.book-card img {
+    height: 200px; /* Keeps all covers the same height */
+    width: auto;
+    border-radius: 4px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.5); /* Adds a little depth */
+}
+
+.book-card:hover {
+    transform: translateY(-5px); /* Gentle lift when you hover */
+}
+
+/* Targeted styling for the Date and the Notes */
+
+.book-info .date {
+    color: #555; /* Medium gray so it doesn't shout, but is readable */
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.book-info .notes {
+    color: #222; /* Darker black for the actual "meat" of your notes */
+    font-size: 1.1rem;
+    line-height: 1.5;
+    border-left: 3px solid #e67e22; /* Adds a nice vertical line next to your notes */
+    padding-left: 15px;
+    margin: 15px 0;
+}
